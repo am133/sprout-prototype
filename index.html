@@ -197,6 +197,26 @@
 
   .toast { position: absolute; left: 16px; right: 16px; bottom: 84px; background: #1b231e; color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 14px; z-index: 30; box-shadow: 0 8px 20px rgba(0,0,0,.2); animation: pop .2s ease; }
   @keyframes pop { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .v2 { background: var(--green-soft); color: var(--green-dark); border-radius: 10px; padding: 8px 10px; margin: 0 0 12px; font-size: 13px; }
+  .v2 a { color: var(--green-dark); font-weight: 600; }
+  .panel details { margin: 0 0 14px; font-size: 13px; }
+  .panel details summary { cursor: pointer; font-weight: 700; }
+  .panel details ul { padding-left: 18px; margin: 8px 0 0; }
+  .panel details li { margin-bottom: 6px; }
+  .skillrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .sk { font-size: 12px; border-radius: 6px; padding: 3px 7px; font-weight: 600; }
+  .sk.have { background: var(--green-soft); color: var(--green-dark); }
+  .sk.miss { background: #eef1ef; color: #4a564e; }
+  .howto { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.45; }
+  .howto b { color: var(--ink); }
+  .howto div { display: flex; gap: 8px; align-items: flex-start; margin: 3px 0; }
+  .howto .k { flex: none; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 6px; background: var(--bg); border: 1px solid var(--line); }
+  .grid .h.day { border: 1px solid var(--line); background: var(--bg); padding: 4px 0; }
+  .grid .h.day small { display: block; font-size: 9.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .paybanner { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: var(--blue-soft); border: 1px solid #c8dbf2; border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; }
+  .paybanner .t { font-weight: 700; font-size: 14.5px; color: var(--blue); }
+  .paybanner .s { font-size: 13px; color: var(--ink); }
+  .grouplabel { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 14px 2px 8px; }
   .badge-count { background: var(--green); color: #fff; border-radius: 999px; font-size: 11px; padding: 1px 6px; margin-left: 4px; }
 </style>
 </head>
@@ -205,6 +225,16 @@
 <aside class="panel" aria-label="Usability test tasks">
   <h1>Sprout: usability test</h1>
   <p class="sub">High-fidelity prototype. All data is made up. Nothing you do here is saved or sent anywhere.</p>
+  <div class="v2">Version 2: revised after usability testing. <a href="v1.html">Open version 1</a></div>
+  <details>
+    <summary>What changed in version 2</summary>
+    <ul>
+      <li><b>Availability</b> opens on <b>Next week only</b>, the steps are shown above the grid, and day names look like buttons.</li>
+      <li><b>My Jobs</b> shows held payments and their release date at the top. Finished jobs moved from Active to <b>Completed</b>.</li>
+      <li><b>Job details</b> list which of your profile skills match the job.</li>
+      <li>The <b>Jobs</b> tab is now <b>Find work</b>, and the Apply button hides while the application form is open.</li>
+    </ul>
+  </details>
   <p><b>You are Alex</b>, a 3rd-year Software Engineering Technology student looking for flexible work.</p>
   <ol>
     <li><b>Task 1.</b> Find a <b>one-time</b> job that pays <b>at least $100</b> and uses your <b>web development</b> skills, and apply for it.</li>
@@ -231,38 +261,39 @@ const ICONS = {
 };
 
 const JOBS = [
-  { id: 'cafe', title: 'Build a booking page for a café', biz: 'Maple Leaf Café', km: 2.1, pay: 150, per: '', hrs: 8, hrsLabel: '~8 hrs total', type: 'One-time', skill: 'web',
+  { id: 'cafe', needs: ['HTML/CSS','JavaScript'], title: 'Build a booking page for a café', biz: 'Maple Leaf Café', km: 2.1, pay: 150, per: '', hrs: 8, hrsLabel: '~8 hrs total', type: 'One-time', skill: 'web',
     program: true, exp: 'Menu website refresh (Aug 2026)', fit: 'Fits your Tue/Thu evenings',
     tags: 'website booking html css javascript web development',
     todo: ['Add an online table-booking page to the café’s existing website', 'Connect it to the café’s Google Calendar', 'Show staff how to update opening hours'],
     req: ['Basic HTML, CSS and JavaScript', 'Can meet on-site once (about 1 hour)'],
     when: 'Flexible, finish within 2 weeks' },
-  { id: 'inventory', title: 'Set up an inventory spreadsheet', biz: 'Corner Bike Shop', km: 3.4, pay: 80, per: '', hrs: 4, hrsLabel: '~4 hrs total', type: 'One-time', skill: 'data',
+  { id: 'inventory', needs: ['Excel'], title: 'Set up an inventory spreadsheet', biz: 'Corner Bike Shop', km: 3.4, pay: 80, per: '', hrs: 4, hrsLabel: '~4 hrs total', type: 'One-time', skill: 'data',
     program: true, exp: 'Inventory spreadsheet setup (Sep 2026)', fit: 'Fits your Sat morning',
     tags: 'excel spreadsheet inventory data',
     todo: ['Build an Excel sheet to track parts and stock levels', 'Add low-stock warnings'], req: ['Excel or Google Sheets'], when: 'Any Saturday this month' },
-  { id: 'maint', title: 'Ongoing website maintenance', biz: 'Westdale Books', km: 6.5, pay: 110, per: '/week', hrs: 3, hrsLabel: '~3 hrs/week', type: 'Ongoing', skill: 'web',
+  { id: 'maint', needs: ['WordPress','HTML/CSS'], title: 'Ongoing website maintenance', biz: 'Westdale Books', km: 6.5, pay: 110, per: '/week', hrs: 3, hrsLabel: '~3 hrs/week', type: 'Ongoing', skill: 'web',
     program: true, exp: 'Menu website refresh (Aug 2026)', fit: 'Fits your Mon afternoons',
     tags: 'website wordpress web development maintenance',
     todo: ['Post new arrivals to the store website every week', 'Fix small layout bugs as they come up'], req: ['WordPress or HTML/CSS', 'Commit for at least 3 months'], when: 'Weekly, any time Mon–Wed' },
-  { id: 'photo', title: 'Product photo shoot for online store', biz: 'Locke St. Ceramics', km: 5.2, pay: 120, per: '', hrs: 5, hrsLabel: '~5 hrs total', type: 'One-time', skill: 'photo',
+  { id: 'photo', needs: ['Photography','Photo editing'], title: 'Product photo shoot for online store', biz: 'Locke St. Ceramics', km: 5.2, pay: 120, per: '', hrs: 5, hrsLabel: '~5 hrs total', type: 'One-time', skill: 'photo',
     program: false, exp: 'Product photo shoot (Jul 2026)', fit: 'Fits your Sat afternoon',
     tags: 'photography photos camera editing',
     todo: ['Photograph about 40 pieces on a white background', 'Light editing and cropping'], req: ['Own camera or good phone camera', 'Photo editing basics'], when: 'One Saturday' },
-  { id: 'wp', title: 'Fix a WordPress contact form', biz: 'Hamilton Yoga Studio', km: 4.8, pay: 70, per: '', hrs: 3, hrsLabel: '~3 hrs total', type: 'One-time', skill: 'web',
+  { id: 'wp', needs: ['WordPress','PHP'], title: 'Fix a WordPress contact form', biz: 'Hamilton Yoga Studio', km: 4.8, pay: 70, per: '', hrs: 3, hrsLabel: '~3 hrs total', type: 'One-time', skill: 'web',
     program: true, exp: 'Menu website refresh (Aug 2026)', fit: 'Fits your Tue evening',
     tags: 'wordpress website form web development php',
     todo: ['Find out why contact form emails are not arriving', 'Fix it and test it'], req: ['WordPress basics'], when: 'This week, remote OK' },
-  { id: 'social', title: 'Weekly social media updates', biz: 'Bloom Florist', km: 1.2, pay: 60, per: '/week', hrs: 2, hrsLabel: '~2 hrs/week', type: 'Ongoing', skill: 'media',
+  { id: 'social', needs: ['Instagram'], title: 'Weekly social media updates', biz: 'Bloom Florist', km: 1.2, pay: 60, per: '/week', hrs: 2, hrsLabel: '~2 hrs/week', type: 'Ongoing', skill: 'media',
     program: false, exp: null, fit: 'Fits your Mon afternoons',
     tags: 'instagram social media content marketing',
     todo: ['Post 3 times a week on Instagram', 'Take photos of new arrangements'], req: ['Comfortable with Instagram'], when: 'Weekly' },
-  { id: 'qa', title: 'Test a mobile app before launch', biz: 'Steeltown Apps', km: 0, remote: true, pay: 90, per: '', hrs: 5, hrsLabel: '~5 hrs total', type: 'One-time', skill: 'qa',
+  { id: 'qa', needs: ['Mobile testing'], title: 'Test a mobile app before launch', biz: 'Steeltown Apps', km: 0, remote: true, pay: 90, per: '', hrs: 5, hrsLabel: '~5 hrs total', type: 'One-time', skill: 'qa',
     program: true, exp: null, fit: 'Do it any time',
     tags: 'testing qa mobile app android ios',
     todo: ['Follow a test script on your own phone', 'Report bugs with screenshots'], req: ['Android or iPhone'], when: 'Before Nov 15, fully remote' }
 ];
 
+const MY_SKILLS = ['HTML/CSS','JavaScript','React','Excel','Photography','WordPress'];
 const DAYS = [['Mon',9],['Tue',10],['Wed',11],['Thu',12],['Fri',13],['Sat',14],['Sun',15]];
 const SLOTS = ['Morning','Afternoon','Evening'];
 const REGULAR = [ // [slot][day]
@@ -277,8 +308,8 @@ function freshState() {
     tab: 'jobs', view: 'feed', jobId: null, sheet: null, toast: null,
     q: '', f: { type: 'any', pay: 'any', hours: 'any', dist: 'any' },
     applied: [], showHow: false,
-    availMode: 'regular', regular: clone(REGULAR), next: null, draft: null,
-    myTab: 'active', certId: null
+    availMode: 'next', regular: clone(REGULAR), next: null, draft: null,
+    myTab: 'inprogress', certId: null
   };
 }
 function clone(g) { return g.map(r => r.slice()); }
@@ -352,6 +383,12 @@ function card(j) {
   </button>`;
 }
 
+function skillMatch(j) {
+  const have = j.needs.filter(n => MY_SKILLS.includes(n)), miss = j.needs.filter(n => !MY_SKILLS.includes(n));
+  if (!have.length) return '';
+  return `<div class="match"><span class="ic">✓</span><span>Uses ${have.length === j.needs.length ? 'skills' : 'some skills'} on your profile
+    <span class="skillrow">${have.map(n => `<span class="sk have">✓ ${n}</span>`).join('')}${miss.map(n => `<span class="sk miss">${n} (not on profile)</span>`).join('')}</span></span></div>`;
+}
 function detail() {
   const j = JOBS.find(x => x.id === S.jobId);
   const applied = S.applied.includes(j.id);
@@ -369,6 +406,7 @@ function detail() {
     <div class="box">
       <h4>Why this is a match for you</h4>
       ${j.program ? '<div class="match"><span class="ic">✓</span><span>Related to your program, <b>Software Engineering Technology</b></span></div>' : ''}
+      ${skillMatch(j)}
       ${j.exp ? `<div class="match"><span class="ic">★</span><span>Similar to work you’ve done: <b>${j.exp}</b>. Your certificate can be attached to your application.</span></div>` : ''}
       <div class="match"><span class="ic">◷</span><span>${j.fit}</span></div>
     </div>
@@ -385,9 +423,9 @@ function detail() {
       </ol>` : `<div style="margin-top:8px"><button class="linkbtn" onclick="S.showHow=true; render()">How does this work?</button></div>`}
     </div>
   </div>
-  <div class="sticky-cta">
+  ${S.sheet === 'apply' ? '' : `<div class="sticky-cta">
     ${applied ? '<button class="btn" disabled>✓ Application sent</button>' : `<button class="btn" onclick="S.sheet='apply'; render()">Apply for this job</button>`}
-  </div>`;
+  </div>`}`;
 }
 
 function applySheet() {
@@ -458,36 +496,40 @@ function confirmRegular() { S.regular = S.draft; S.draft = null; S.sheet = null;
 
 function availability() {
   const g = shownGrid(), base = baseGrid(), isNext = S.availMode === 'next';
-  const cols = DAYS.map((d, c) => isNext
-    ? `<button class="h" onclick="toggleDay(${c})" title="Tap to clear or fill the whole day">${d[0]}<b>${d[1]}</b></button>`
-    : `<button class="h" onclick="toggleDay(${c})" title="Tap to clear or fill the whole day">${d[0]}<b>&nbsp;</b></button>`).join('');
+  const cols = DAYS.map((d, c) => {
+    const on = g.some(r => r[c]);
+    return `<button class="h day" onclick="toggleDay(${c})" aria-label="${on ? 'Clear' : 'Fill'} all of ${d[0]}">${d[0]}<b>${isNext ? d[1] : '&nbsp;'}</b><small>${on ? 'clear' : 'fill'}</small></button>`;
+  }).join('');
   const rows = SLOTS.map((s, r) => `<div class="rl">${s}</div>` + DAYS.map((d, c) =>
     `<button class="cell ${g[r][c] ? 'on' : ''} ${S.draft && S.draft[r][c] !== base[r][c] ? 'changed' : ''}" aria-label="${d[0]} ${s} ${g[r][c] ? 'available' : 'unavailable'}" onclick="toggleCell(${r},${c})"></button>`).join('')).join('');
   return `
   <div class="topbar"><h2>Availability</h2></div>
   <div class="content">
     <div class="seg">
-      <button class="${!isNext ? 'on' : ''}" onclick="setMode('regular')">Every week</button>
-      <button class="${isNext ? 'on' : ''}" onclick="setMode('next')">Next week · Nov 9–15</button>
+      <button class="${isNext ? 'on' : ''}" onclick="setMode('next')">Next week only<br><span style="font-weight:500;font-size:12px">Nov 9–15</span></button>
+      <button class="${!isNext ? 'on' : ''}" onclick="setMode('regular')">Every week<br><span style="font-weight:500;font-size:12px">Regular schedule</span></button>
     </div>
     ${isNext
       ? `<div class="note">Changes here apply to <b>next week only</b>. Your regular schedule stays the same. Edit until <b>Sun, Nov 8</b>.</div>`
       : `<div class="info">This is your regular schedule. It repeats every week. Sprout only shows jobs that fit it.</div>`}
     ${isNext && S.next && !S.draft ? `<div class="small muted" style="margin:-4px 0 10px">✎ Next week has been changed from your regular schedule. <button class="linkbtn small" onclick="S.next=null; toast('Next week reset to your regular schedule.')">Reset</button></div>` : ''}
+    <div class="howto">
+      <div><span class="k">Box</span><span>Tap a box to switch that time on or off.</span></div>
+      <div><span class="k">Day</span><span>Tap a day’s name (like <b>Wed</b>) to clear or fill the whole day.</span></div>
+    </div>
     <div class="grid"><div></div>${cols}${rows}</div>
     <div class="legend">
       <span><i class="sw" style="background:var(--green)"></i>Available</span>
       <span><i class="sw" style="border:1px solid var(--line)"></i>Not available</span>
       ${S.draft ? '<span><i class="sw" style="outline:2px dashed var(--amber)"></i>Unsaved change</span>' : ''}
     </div>
-    <div class="small muted">Tap a box to switch it on or off. Tap a day’s name to clear or fill the whole day.</div>
   </div>
-  ${S.draft ? `<div class="savebar"><button class="btn secondary" style="flex:1" onclick="S.draft=null; render()">Discard</button><button class="btn" style="flex:2" onclick="saveAvail()">Save ${isNext ? 'next week' : 'every week'}</button></div>` : ''}`;
+  ${S.draft ? `<div class="savebar"><button class="btn secondary" style="flex:1" onclick="S.draft=null; render()">Discard</button><button class="btn" style="flex:2" onclick="saveAvail()">Save ${isNext ? 'next week only' : 'every week'}</button></div>` : ''}`;
 }
 function confirmRegularSheet() {
   return `<div class="scrim"><div class="sheet" role="dialog" aria-label="Confirm">
     <div class="grab"></div><h3>Change every week?</h3>
-    <p class="muted" style="font-size:14px">This updates your regular schedule, which repeats every week from now on. To change only one week, use the <b>Next week</b> tab instead.</p>
+    <p class="muted" style="font-size:14px">This updates your regular schedule, which repeats every week from now on. To change only one week, use the <b>Next week only</b> tab instead.</p>
     <div style="display:flex;gap:10px;margin-top:8px">
       <button class="btn secondary" style="flex:1" onclick="S.sheet=null; render()">Go back</button>
       <button class="btn" style="flex:1" onclick="confirmRegular()">Change every week</button>
@@ -502,15 +544,16 @@ const COMPLETED = [
   { id: 'photo', t: 'Product photo shoot', b: 'Bloom Florist', d: 'Jul 18, 2026', h: 3, pay: 60, rel: 'Digital media: product photography and image editing.' }
 ];
 function myjobs() {
-  const tabs = [['active', 'Active', 1], ['applied', 'Applied', S.applied.length], ['completed', 'Completed', 3]];
-  let body = '';
-  if (S.myTab === 'active') {
-    body = `<button class="listitem" onclick="go({view:'payment'})"><div class="thumb">BF</div><div class="body"><div class="t">Logo cleanup</div><div class="s">Bloom Florist · $90 · One-time</div><div style="margin-top:6px"><span class="badge b-amber">Waiting for Bloom Florist to confirm</span></div></div><span class="chev">›</span></button>`;
+  const tabs = [['inprogress', 'In progress', 1], ['applied', 'Applied', S.applied.length], ['completed', 'Completed', 4]];
+  const logo = `<button class="listitem" onclick="go({view:'payment'})"><div class="thumb">BF</div><div class="body"><div class="t">Logo cleanup</div><div class="s">Bloom Florist · $90 · Done Nov 1</div><div style="margin-top:6px"><span class="badge b-amber">Payment held · released by Wed, Nov 4</span></div></div><span class="chev">›</span></button>`;
+  let body = `<button class="paybanner" onclick="go({view:'payment'})">${ICONS.shield.replace('13','26').replace('13','26')}<div style="flex:1"><div class="t">$90 held for you</div><div class="s">Logo cleanup · released by <b>Wed, Nov 4</b></div></div><span class="chev" style="color:var(--blue)">›</span></button>`;
+  if (S.myTab === 'inprogress') {
+    body += `<div class="listitem"><div class="thumb">CB</div><div class="body"><div class="t">Spreadsheet training session</div><div class="s">Corner Bike Shop · $50 · One-time</div><div style="margin-top:6px"><span class="badge b-grey">Scheduled · Sat, Nov 7</span></div></div></div>`;
   } else if (S.myTab === 'applied') {
-    body = S.applied.length ? S.applied.map(id => { const j = JOBS.find(x => x.id === id); return `<div class="listitem"><div class="thumb">${j.biz.split(' ').map(w => w[0]).slice(0,2).join('')}</div><div class="body"><div class="t">${j.title}</div><div class="s">${j.biz} · $${j.pay}${j.per}</div><div style="margin-top:6px"><span class="badge b-blue">Sent today · waiting for reply</span></div></div></div>`; }).join('')
+    body += S.applied.length ? S.applied.map(id => { const j = JOBS.find(x => x.id === id); return `<div class="listitem"><div class="thumb">${j.biz.split(' ').map(w => w[0]).slice(0,2).join('')}</div><div class="body"><div class="t">${j.title}</div><div class="s">${j.biz} · $${j.pay}${j.per}</div><div style="margin-top:6px"><span class="badge b-blue">Sent today · waiting for reply</span></div></div></div>`; }).join('')
       : `<div class="empty">You haven’t applied to any jobs yet.<br><button class="linkbtn" onclick="go({tab:'jobs',view:'feed'})">Browse jobs</button></div>`;
   } else {
-    body = COMPLETED.map(c => `<button class="listitem" onclick="go({view:'cert', certId:'${c.id}'})"><div class="thumb">${c.b.split(' ').map(w => w[0]).slice(0,2).join('')}</div><div class="body"><div class="t">${c.t}</div><div class="s">${c.b} · ${c.d.split(',')[0]} · ${c.h} hrs</div><div style="margin-top:6px"><span class="badge b-green">Paid $${c.pay}</span> <span class="badge b-blue">Certificate</span></div></div><span class="chev">›</span></button>`).join('');
+    body += `<div class="grouplabel">Waiting for payment</div>` + logo + `<div class="grouplabel">Paid</div>` + COMPLETED.map(c => `<button class="listitem" onclick="go({view:'cert', certId:'${c.id}'})"><div class="thumb">${c.b.split(' ').map(w => w[0]).slice(0,2).join('')}</div><div class="body"><div class="t">${c.t}</div><div class="s">${c.b} · ${c.d.split(',')[0]} · ${c.h} hrs</div><div style="margin-top:6px"><span class="badge b-green">Paid $${c.pay}</span> <span class="badge b-blue">Certificate</span></div></div><span class="chev">›</span></button>`).join('');
   }
   return `
   <div class="topbar"><h2>My Jobs</h2></div>
@@ -566,7 +609,7 @@ function profile() {
   <div class="topbar"><h2>Profile</h2><button class="linkbtn" onclick="toast('Demo only: editing your profile is not part of this test.')">Edit</button></div>
   <div class="content">
     <div class="prof"><div class="avatar">AS</div><div style="font-weight:800;font-size:19px">Alex Student</div><div class="muted small">B.Tech Software Engineering Technology · Year 3<br>McMaster University · Verified student ✓</div></div>
-    <div class="box"><h4>Skills</h4><div class="badges" style="margin:0">${['HTML/CSS','JavaScript','React','Excel','Photography','WordPress'].map(s => `<span class="badge b-grey">${s}</span>`).join('')}</div></div>
+    <div class="box"><h4>Skills</h4><div class="badges" style="margin:0">${MY_SKILLS.map(s => `<span class="badge b-grey">${s}</span>`).join('')}</div></div>
     <div class="box">
       <div class="kv"><span>Preferred distance</span><b>Within 10 km + remote</b></div>
       <div class="kv"><span>Job types</span><b>One-time and ongoing</b></div>
@@ -590,7 +633,7 @@ function render() {
   scr.scrollTop = keepScroll;
   if (hadFocus) { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 
-  const tabs = [['jobs','Jobs','feed'],['avail','Availability','availability'],['myjobs','My Jobs','myjobs'],['profile','Profile','profile']];
+  const tabs = [['jobs','Find work','feed'],['avail','Availability','availability'],['myjobs','My Jobs','myjobs'],['profile','Profile','profile']];
   document.getElementById('tabbar').innerHTML = tabs.map(t =>
     `<button class="${S.tab === t[0] ? 'on' : ''}" onclick="tabTo('${t[0]}','${t[2]}')">${ICONS[t[0]]}<span>${t[1]}</span></button>`).join('');
 }
