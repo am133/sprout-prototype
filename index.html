@@ -232,7 +232,7 @@
       <li><b>Availability</b> opens on <b>Next week only</b>, the steps are shown above the grid, and day names look like buttons.</li>
       <li><b>My Jobs</b> shows held payments and their release date at the top. Finished jobs moved from Active to <b>Completed</b>.</li>
       <li><b>Job details</b> list which of your profile skills match the job.</li>
-      <li>The <b>Jobs</b> tab is now <b>Find work</b>, and the Apply button hides while the application form is open.</li>
+      <li>The <b>Jobs</b> tab is now <b>Find work</b>, and applying is one clear path: <b>Start application</b>, then <b>Send application</b> (the first button hides while the form is open).</li>
     </ul>
   </details>
   <p><b>You are Alex</b>, a 3rd-year Software Engineering Technology student looking for flexible work.</p>
@@ -424,7 +424,7 @@ function detail() {
     </div>
   </div>
   ${S.sheet === 'apply' ? '' : `<div class="sticky-cta">
-    ${applied ? '<button class="btn" disabled>✓ Application sent</button>' : `<button class="btn" onclick="S.sheet='apply'; render()">Apply for this job</button>`}
+    ${applied ? '<button class="btn" disabled>✓ Application sent</button>' : `<button class="btn" onclick="S.sheet='apply'; render()">Start application</button>`}
   </div>`}`;
 }
 
@@ -433,7 +433,7 @@ function applySheet() {
   const certs = [['menu','Menu website refresh · Maple Leaf Café', j.skill === 'web'], ['inv','Inventory spreadsheet setup · Corner Bike Shop', j.skill === 'data'], ['photo','Product photo shoot · Bloom Florist', j.skill === 'photo']];
   return `<div class="scrim" onclick="if(event.target===this){S.sheet=null; render()}"><div class="sheet" role="dialog" aria-label="Apply">
     <div class="grab"></div>
-    <h3>Apply: ${j.title}</h3>
+    <div class="small muted" style="font-weight:700;letter-spacing:.04em">LAST STEP</div><h3>Review and send: ${j.title}</h3>
     <div class="muted small">${j.biz} · $${j.pay}${j.per} · ${j.type}</div>
     <div class="shared"><b>Shared with ${j.biz}:</b> your name, program and year, skills, and the certificates you choose below.</div>
     <div style="font-weight:700;font-size:14px;margin-bottom:2px">Attach work certificates</div>
@@ -442,7 +442,7 @@ function applySheet() {
     <textarea placeholder="Say hi and mention why you’re a good fit…"></textarea>
     <div style="display:flex;gap:10px;margin-top:14px">
       <button class="btn secondary" style="flex:1" onclick="S.sheet=null; render()">Cancel</button>
-      <button class="btn" style="flex:2" onclick="submitApp()">Submit application</button>
+      <button class="btn" style="flex:2" onclick="submitApp()">Send application</button>
     </div>
   </div></div>`;
 }
