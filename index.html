@@ -129,6 +129,8 @@
   .btn:disabled { background: #a9c9b6; cursor: default; }
 
   /* sheet */
+  #overlay { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; pointer-events: none; z-index: 20; }
+  #overlay > * { pointer-events: auto; }
   .scrim { position: absolute; inset: 0; background: rgba(10,20,14,.4); z-index: 20; display: flex; align-items: flex-end; }
   .sheet { background: #fff; width: 100%; border-radius: 20px 20px 0 0; padding: 18px 16px 20px; max-height: 88%; overflow-y: auto; }
   .sheet h3 { margin: 0 0 4px; font-size: 18px; }
@@ -248,6 +250,7 @@
   <div class="status"><span>9:41</span><span>●●● ▮</span></div>
   <div class="screen" id="screen"></div>
   <nav class="tabbar" id="tabbar"></nav>
+  <div id="overlay"></div>
 </div>
 
 <script>
@@ -623,11 +626,12 @@ function render() {
   const scr = document.getElementById('screen');
   const keepScroll = scr.scrollTop;
   const views = { feed, detail, applied: appliedScreen, availability, myjobs, payment, cert, profile };
-  let html = views[S.view]();
-  if (S.sheet === 'apply') html += applySheet();
-  else if (S.sheet === 'confirmRegular') html += confirmRegularSheet();
-  else if (S.sheet && S.sheet.startsWith('filter:')) html += filterSheet(S.sheet.slice(7));
-  if (S.toast) html += `<div class="toast" role="status">${S.toast}</div>`;
+  let html = views[S.view](), over = '';
+  if (S.sheet === 'apply') over += applySheet();
+  else if (S.sheet === 'confirmRegular') over += confirmRegularSheet();
+  else if (S.sheet && S.sheet.startsWith('filter:')) over += filterSheet(S.sheet.slice(7));
+  if (S.toast) over += `<div class="toast" role="status">${S.toast}</div>`;
+  document.getElementById('overlay').innerHTML = over;
   const hadFocus = document.activeElement && document.activeElement.id === 'q';
   scr.innerHTML = html;
   scr.scrollTop = keepScroll;
